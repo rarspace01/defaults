@@ -46,3 +46,8 @@ Convert all mp4 in a folder to h265+opus reduced quality - with NICE 15:
 ```
 find . -type f -name '*.mp4' -print0 | while IFS= read -r -d '' i; do nice -n 15 ffmpeg -y -i "$i" -vf "scale='min(960,iw)':-2" -c:v libx265 -crf 30 -preset medium -c:a libopus -b:a 64k "${i%.*}.mkv" < /dev/null; done
 ```
+With AV1 + mono opus:
+```
+for i in *.mp4; do nice -n 20 ffmpeg -i "$i" -vf "scale='min(960,iw)':-2" -c:v libsvtav1 -crf 42 -preset 6 -c:a libopus -ac 1 -b:a 48k "${i%.*}.mkv"; done
+```
+
