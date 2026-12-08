@@ -1,3 +1,5 @@
+# Intel thermal trhottling problems
+
 cpu throttling thermald problems: https://askubuntu.com/questions/1520160/cpu-throttling-problems-on-my-thinkpad-x1-carbon-i7-10510u
 
 ```
@@ -11,7 +13,6 @@ replaced --adaptive with --ignore-cpuid-check
 Old:
 replaced --adaptive with --ignore-cpuid-check --workaround-enabled
 
-
 ```
 sudo systemctl daemon-reload
 sudo systemctl restart thermald
@@ -19,6 +20,7 @@ sudo systemctl restart thermald
 sudo apt install -y stress && stress --cpu 8 -t 10
 ```
 
+# SSH magic
 
 Copy SSH keys to remote
 ```
